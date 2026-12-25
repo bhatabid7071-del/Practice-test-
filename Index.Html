@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice Test</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 20px auto; padding: 0 16px; }
+    #timer { font-weight: bold; color: #c62828; position: sticky; top: 0; background: #fff; padding: 8px 0; }
+    .question-block { margin: 18px 0; }
+    .options-list { list-style: none; padding: 0; }
+    .options-list li { margin: 6px 0; }
+    .options-list label { display: block; padding: 8px; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; }
+    .options-list label:hover { background: #f5f5f5; }
+    input[type="text"], input[type="email"], input[type="tel"] { width: 100%; padding: 8px; margin: 6px 0 12px; }
+    button { padding: 10px 18px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div id="timer">50:00</div>
+
+  <form id="quizForm">
+    <h2>Student Details</h2>
+    <label>Name:</label>
+    <input type="text" name="name" required />
+
+    <label>Email:</label>
+    <input type="email" name="email" required />
+
+    <label>Phone Number:</label>
+    <input type="tel" name="phone" required />
+
+    <h2>Section 1: Physics - Light</h2>
+
+    <div class="question-block">
+      <p>1. Which lens is used to correct myopia (nearsightedness)?</p>
+      <ul class="options-list">
+        <li><label><input type="radio" name="q1" value="A" /> A) Convex Lens</label></li>
+        <li><label><input type="radio" name="q1" value="B" /> B) Concave Lens</label></li>
+      </ul>
+    </div>
+
+    <div class="question-block">
+      <p>2. The speed of light in vacuum is approximately:</p>
+      <ul class="options-list">
+        <li><label><input type="radio" name="q2" value="A" /> A) 3 × 10^8 m/s</label></li>
+        <li><label><input type="radio" name="q2" value="B" /> B) 3 × 10^6 m/s</label></li>
+      </ul>
+    </div>
+
+    <button type="submit">Submit Test</button>
+  </form>
+
+  <div id="result" style="margin-top:20px; font-weight:bold;"></div>
+
+  <script>
+    let seconds = 50 * 60;
+    const timerEl = document.getElementById("timer");
+    setInterval(() => {
+      if (seconds <= 0) return;
+      seconds--;
+      const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const s = String(seconds % 60).padStart(2, "0");
+      timerEl.textContent = `${m}:${s}`;
+    }, 1000);
+
+    document.getElementById("quizForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const answerKey = { q1: "B", q2: "A" };
+      let score = 0;
+      for (const [q, ans] of Object.entries(answerKey)) {
+        if (data.get(q) === ans) score++;
+      }
+      document.getElementById("result").textContent =
+        `Submitted! Name: ${data.get("name")} | Score: ${score}/${Object.keys(answerKey).length}`;
+    });
+  </script>
+</body>
+</html>
